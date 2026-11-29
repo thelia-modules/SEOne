@@ -6,12 +6,14 @@ use SEOne\Controller\ConfigurationController;
 use SEOne\Form\CategoryLimitForm;
 use SEOne\Form\EditRobotTxtForm;
 use SEOne\Form\MetaTemplateForm;
+use SEOne\Form\SiteVerificationForm;
 use SEOne\Form\StoreSeoForm;
 use SEOne\Model\Robots;
 use SEOne\Model\RobotsQuery;
 use SEOne\SEOne;
 use SEOne\Service\MetaTemplate\EditionLanguageResolver;
 use SEOne\Service\MetaTemplate\MetaTemplateService;
+use SEOne\Service\SiteVerification\SearchEngine;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Thelia\Core\Event\Hook\HookRenderEvent;
@@ -62,6 +64,9 @@ class ConfigurationHook extends BaseHook
         $metaTemplateForm = $this->formFactory->createForm(MetaTemplateForm::getName());
         $metaTemplateForm->createView();
 
+        $siteVerificationForm = $this->formFactory->createForm(SiteVerificationForm::getName());
+        $siteVerificationForm->createView();
+
         // The language the store card and the templates are shown in is the one their forms fill
         // and the controller saves into.
         $editLanguage = $this->editionLanguageResolver->resolve();
@@ -75,6 +80,8 @@ class ConfigurationHook extends BaseHook
                 'store_edit_language_id' => (int) $editLanguage->getId(),
                 'meta_template_views' => $this->getMetaTemplateViews((string) $editLanguage->getLocale()),
                 'meta_template_edit_language_id' => (int) $editLanguage->getId(),
+                'site_verification_form' => $siteVerificationForm->getView(),
+                'search_engines' => SearchEngine::cases(),
                 'meta_template_preview_token' => $this->csrfTokenManager
                     ->getToken(ConfigurationController::META_TEMPLATE_PREVIEW_TOKEN_ID)
                     ->getValue(),

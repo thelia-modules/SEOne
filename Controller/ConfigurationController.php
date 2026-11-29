@@ -17,12 +17,15 @@ namespace SEOne\Controller;
 use SEOne\Form\CategoryLimitForm;
 use SEOne\Form\EditRobotTxtForm;
 use SEOne\Form\MetaTemplateForm;
+use SEOne\Form\SiteVerificationForm;
 use SEOne\Form\StoreSeoForm;
 use SEOne\SEOne;
 use SEOne\Service\MetaTemplate\MetaTemplateField;
 use SEOne\Service\MetaTemplate\MetaTemplateRepository;
 use SEOne\Service\MetaTemplate\MetaTemplateService;
 use SEOne\Service\RobotTxtService;
+use SEOne\Service\SiteVerification\SearchEngine;
+use SEOne\Service\SiteVerification\SiteVerificationCodes;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -248,6 +251,42 @@ class ConfigurationController extends AdminController
             ['error' => $this->getTranslator()->trans($message, [], SEOne::DOMAIN_NAME)],
             $status,
         );
+    }
+
+    #[Route('/configuration/site-verification', name: 'site_verification_configuration', methods: 'POST')]
+    public function saveSiteVerification(ParserContext $parserContext, SiteVerificationCodes $siteVerificationCodes): RedirectResponse|Response|null
+    {
+        if (null !== $response = $this->checkAuth([AdminResources::MODULE], ['Seone'], AccessManager::UPDATE)) {
+            return $response;
+        }
+
+        $form = $this->createForm(SiteVerificationForm::getName());
+
+        try {
+            $data = $this->validateForm($form)->getData();
+
+            foreach (SearchEngine::cases() as $engine) {
+                $siteVerificationCodes->save($engine, $data[$engine->value] ?? null);
+            }
+
+            $this->addFlash('success', $this->getTranslator()->trans('Configuration correctly saved', [], SEOne::DOMAIN_NAME));
+
+            return $this->generateSuccessRedirect($form);
+        } catch (FormValidationException $e) {
+            $errorMessage = $this->createStandardFormValidationErrorMessage($e);
+        } catch (\Exception $e) {
+            $errorMessage = $this->getTranslator()->trans('Sorry, an error occurred: %err', ['%err' => $e->getMessage()], SEOne::DOMAIN_NAME);
+        }
+
+        $form->setErrorMessage($errorMessage);
+
+        $parserContext
+            ->addForm($form)
+            ->setGeneralError($errorMessage);
+
+        $this->addFlash('danger', $errorMessage);
+
+        return $this->generateErrorRedirect($form);
     }
 
     #[Route('/edit-robottxt', name: 'edit_robottxt', methods: 'POST')]

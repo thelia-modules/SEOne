@@ -100,6 +100,28 @@ preview on the same screen renders a template against a real record.
 on the configuration page. A domain with no entry gets a 404. The default
 content disallows `/cart` and `/404` and points to `<domain>/sitemap`.
 
+### Site verification
+
+The webmaster tools of Ahrefs, Baidu, Bing, Google, Pinterest and Yandex verify
+that the shop is yours by a meta tag of its home page. Each engine has a field
+on the configuration page, for the whole shop; an empty field prints nothing.
+The field takes the code, or the meta tag pasted whole as the engine shows it,
+of which only the code is kept. A code holding other characters than letters,
+digits and `_-.:=+/` is refused.
+
+| Engine | Meta tag |
+|--------|----------|
+| Ahrefs | `<meta name="ahrefs-site-verification" content="…">` |
+| Baidu | `<meta name="baidu-site-verification" content="…">` |
+| Bing | `<meta name="msvalidate.01" content="…">` |
+| Google | `<meta name="google-site-verification" content="…">` |
+| Pinterest | `<meta name="p:domain_verify" content="…">` |
+| Yandex | `<meta name="yandex-verification" content="…">` |
+
+The tags are printed by `layout.head.bottom` (or `main.head-bottom`) on the home
+page only: the `index` view, including when TheliaCMS serves a CMS page in its
+place. A theme that prints its head itself calls `SEOneSiteVerification()`.
+
 ## Configuration
 
 On the module configuration page of the back office:
@@ -108,7 +130,7 @@ On the module configuration page of the back office:
   of every page that has nothing more specific.
 - **Category limit**: the number of products listed in the structured data of a
   category page. Without it, every product of the category is listed.
-- **Meta templates** and **robots.txt**, described above.
+- **Meta templates**, **robots.txt** and **site verification**, described above.
 
 ## In a theme
 
