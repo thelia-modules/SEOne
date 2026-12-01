@@ -12,7 +12,6 @@
 
 namespace SEOne\Service\SeoDefaultModels;
 
-use Propel\Runtime\Collection\ObjectCollection;
 use Propel\Runtime\Util\PropelModelPager;
 use SEOne\SEOne;
 use SEOne\Service\MetaTemplate\MetaTemplateField;
@@ -36,6 +35,9 @@ readonly class CategorySEO implements SeoElementInterface
 
     /** The microdata lists the products of one page: a larger value is not a page size anyone asked for. */
     private const int MAX_LIMIT = 100;
+
+    /** The page size of the default theme, used when the shop has not set its own limit. */
+    private const int DEFAULT_LIMIT = 30;
 
     public function __construct(
         LangService $langService,
@@ -73,7 +75,7 @@ readonly class CategorySEO implements SeoElementInterface
         if ($id) {
             $request = $this->requestStack->getCurrentRequest();
             $page = $params['page'] ?? $this->queryPositiveInt($request, 'page', \PHP_INT_MAX) ?? 1;
-            $limit = $params['limit'] ?? $this->queryPositiveInt($request, 'limit', self::MAX_LIMIT) ?? $this->seoConfigValue(SEOne::BETTER_SE0_LIMIT_CONFIG_KEY);
+            $limit = $params['limit'] ?? $this->queryPositiveInt($request, 'limit', self::MAX_LIMIT) ?? $this->shopLimit();
 
             $category = CategoryQuery::create()->findPk($id);
 
@@ -100,6 +102,17 @@ readonly class CategorySEO implements SeoElementInterface
         $number = filter_var($value, \FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => $max]]);
 
         return false === $number ? null : $number;
+    }
+
+    /**
+     * The limit set in the module configuration, or the default one: an empty or malformed value
+     * would otherwise list every product of the category.
+     */
+    private function shopLimit(): int
+    {
+        $limit = filter_var($this->seoConfigValue(SEOne::BETTER_SE0_LIMIT_CONFIG_KEY), \FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        return false === $limit ? self::DEFAULT_LIMIT : $limit;
     }
 
     public function getSeoBreadcrumb($id): array
@@ -200,13 +213,9 @@ readonly class CategorySEO implements SeoElementInterface
         return $microData;
     }
 
-    private function getProduct(Category $category, $page, $limit): PropelModelPager|ObjectCollection|array
+    private function getProduct(Category $category, $page, $limit): PropelModelPager
     {
-        if (null !== $limit) {
-            return ProductQuery::create()->filterByCategory($category)->paginate($page, $limit);
-        }
-
-        return $category->getProducts();
+        return ProductQuery::create()->filterByCategory($category)->filterByVisible(1)->paginate($page, $limit);
     }
 
     public function getCategoryPath(int $categoryId, ?array $path = []): array
