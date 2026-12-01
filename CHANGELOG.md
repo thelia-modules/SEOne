@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.1
+
+- When the module configuration sets no limit, the JSON-LD list of a category page holds one page of 30 products instead of every product of the category, and a hidden product is never listed. On a category of 9,000 products, the full list added 880 KB to the page and half a second to its response time.
+
 ## 1.9.0
 
 - A "Site verification" card on the configuration page takes the verification code of the webmaster tools of Ahrefs, Baidu, Bing, Google, Pinterest and Yandex, one field per engine for the whole shop. The home page carries the meta tag of each engine that has a code (`ahrefs-site-verification`, `baidu-site-verification`, `msvalidate.01`, `google-site-verification`, `p:domain_verify`, `yandex-verification`), including when TheliaCMS serves a CMS page as the home page. A field also takes the meta tag pasted whole, of which only the code is kept; a code holding characters no engine uses is refused.
