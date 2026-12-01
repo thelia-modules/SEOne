@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.2
+
+- When the module configuration sets no limit, the JSON-LD list of a category page holds one page of 30 products instead of every product of the category, and a hidden product is never listed. On a category of 9,000 products, the full list added 880 KB to the page and half a second to its response time.
+
 ## 1.8.1
 
 - On a core that has no price display mode of its own (3.3), the setting `price_display_mode` of the shop is read for the whole shop: `on_request` (what TheliaCMS sets on a showcase site) leaves the `offers` out of the JSON-LD of every product and empties the price variables of the meta templates, and so does `logged_in` for a visitor who did not sign in. A shop without the setting prints what it always did.
