@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.0
+
+- A "Site verification" card on the configuration page takes the verification code of the webmaster tools of Ahrefs, Baidu, Bing, Google, Pinterest and Yandex, one field per engine for the whole shop. The home page carries the meta tag of each engine that has a code (`ahrefs-site-verification`, `baidu-site-verification`, `msvalidate.01`, `google-site-verification`, `p:domain_verify`, `yandex-verification`), including when TheliaCMS serves a CMS page as the home page. A field also takes the meta tag pasted whole, of which only the code is kept; a code holding characters no engine uses is refused.
+
 ## 1.8.1
 
 - On a core that has no price display mode of its own (3.3), the setting `price_display_mode` of the shop is read for the whole shop: `on_request` (what TheliaCMS sets on a showcase site) leaves the `offers` out of the JSON-LD of every product and empties the price variables of the meta templates, and so does `logged_in` for a visitor who did not sign in. A shop without the setting prints what it always did.

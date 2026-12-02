@@ -20,6 +20,7 @@ use Propel\Runtime\Propel;
 use SEOne\Model\RobotsQuery;
 use SEOne\Model\SeoneQuery;
 use SEOne\SEOne;
+use SEOne\Service\SiteVerification\SearchEngine;
 use Symfony\Component\DomCrawler\Crawler;
 use Symfony\Component\DomCrawler\Form;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
@@ -91,6 +92,13 @@ final class ConfigurationRightsTest extends WebIntegrationTestCase
             ['robottxt_configuration[robotContent]' => "User-agent: *\nDisallow: /changed"],
             static fn (): ?string => RobotsQuery::create()->orderById()->findOne()?->getRobotsContent(),
             "User-agent: *\nDisallow: /changed",
+        ];
+
+        yield 'site verification' => [
+            'seone_config_site_verification_configuration',
+            ['seone_site_verification_form[google]' => 'rights-test-google-code'],
+            static fn (): ?string => SEOne::getConfigValue(SearchEngine::Google->configKey()),
+            'rights-test-google-code',
         ];
     }
 

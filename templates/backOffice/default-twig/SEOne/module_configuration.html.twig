@@ -260,6 +260,45 @@
     </div>
 </div>
 
+{# ============ Site verification (webmaster tools of the search engines) ============ #}
+<div class="card mb-4" id="seone-site-verification">
+    <div class="card-header">
+        <h5 class="card-title mb-0">{{ 'site_verification.card.title'|trans({}, 'seone') }}</h5>
+    </div>
+    <div class="card-body">
+        {% set site_verification_return_url = path('admin.module.configure', {module_code: 'SEOne'}) ~ '#seone-site-verification' %}
+        {{ form_start(site_verification_form, {action: path('seone_config_site_verification_configuration'), method: 'POST'}) }}
+            <input type="hidden" name="{{ site_verification_form.vars.full_name }}[success_url]" value="{{ site_verification_return_url }}">
+            <input type="hidden" name="{{ site_verification_form.vars.full_name }}[error_url]" value="{{ site_verification_return_url }}">
+            {% do site_verification_form.success_url.setRendered %}
+            {% do site_verification_form.error_url.setRendered %}
+
+            {{ form_errors(site_verification_form) }}
+
+            <p class="text-muted small mb-3">{{ 'site_verification.help'|trans({}, 'seone') }}</p>
+
+            <div class="row">
+                {% for engine in search_engines %}
+                    {% set field = attribute(site_verification_form, engine.value) %}
+                    <div class="col-md-6 mb-3">
+                        {{ form_label(field) }}
+                        {{ form_widget(field, {attr: {class: 'form-control font-monospace', autocomplete: 'off', spellcheck: 'false'}}) }}
+                        {{ form_errors(field) }}
+                        <small class="d-block text-muted mt-1">
+                            <code>&lt;meta name="{{ engine.metaName() }}" content="…"&gt;</code>
+                            · <a href="{{ engine.toolUrl() }}" target="_blank" rel="noopener noreferrer">{{ 'site_verification.get_code'|trans({'%engine%': engine.label()}, 'seone') }}</a>
+                        </small>
+                    </div>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-save"></i> {{ 'Save'|trans({}, 'seone.bo.default') }}
+            </button>
+        {{ form_end(site_verification_form) }}
+    </div>
+</div>
+
 {# Variable buttons, length counters and preview of the meta template card. No library, no build step. #}
 <script>
     document.addEventListener('DOMContentLoaded', function () {

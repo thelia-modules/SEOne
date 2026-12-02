@@ -50,4 +50,9 @@ return array(
     'meta_template.preview.error.view' => 'This kind of page has no template.',
     'meta_template.preview.error.record' => 'No record of this kind has this identifier.',
     'meta_template.preview.error.generic' => 'The preview could not be computed.',
+    'site_verification.card.title' => 'Site verification',
+    'site_verification.help' => 'Paste the verification code the webmaster tools of each engine give, or the whole meta tag: only its code is kept. The tags are added to the home page. An empty field adds nothing.',
+    'site_verification.code' => '%engine% verification code',
+    'site_verification.get_code' => 'Get your %engine% code',
+    'site_verification.invalid' => 'This verification code holds characters no engine uses.',
 );

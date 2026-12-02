@@ -53,4 +53,9 @@ return [
     'meta_template.preview.error.view' => "Ce type de page n'a pas de gabarit.",
     'meta_template.preview.error.record' => 'Aucune fiche de ce type ne porte cet identifiant.',
     'meta_template.preview.error.generic' => "L'aperçu n'a pas pu être calculé.",
+    'site_verification.card.title' => 'Vérification du site',
+    'site_verification.help' => "Collez le code de vérification fourni par l'outil pour webmasters de chaque moteur, ou la balise meta entière : seul son code est gardé. Les balises sont ajoutées à la page d'accueil. Un champ vide n'ajoute rien.",
+    'site_verification.code' => 'Code de vérification %engine%',
+    'site_verification.get_code' => 'Obtenir le code %engine%',
+    'site_verification.invalid' => "Ce code de vérification contient des caractères qu'aucun moteur n'utilise.",
 ];
