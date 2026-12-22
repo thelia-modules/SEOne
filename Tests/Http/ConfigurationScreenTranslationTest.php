@@ -69,6 +69,29 @@ final class ConfigurationScreenTranslationTest extends WebIntegrationTestCase
         self::assertContains('Configuration SEO', $this->texts($crawler->filter('.card-title')));
     }
 
+    #[Test]
+    public function aRobotsTxtFormSentEmptyIsRefusedInFrench(): void
+    {
+        $crawler = $this->client->request('GET', '/admin/module/SEOne?lang=fr_FR');
+        $form = $crawler->filter('form[action*="/admin/module/seone/edit-robottxt"]')->first()->form();
+        $form->setValues([
+            'robottxt_configuration[id]' => '',
+            'robottxt_configuration[domainName]' => '',
+        ]);
+
+        $this->client->submit($form);
+
+        $messages = [];
+        foreach ($this->client->getRequest()->getSession()->getFormErrorInformation() as $formError) {
+            foreach ($formError['field_errors'] as $field => $errors) {
+                $messages[$field] = array_column($errors, 'message');
+            }
+        }
+
+        self::assertSame(["L'identifiant du fichier robots.txt est obligatoire."], $messages['id'] ?? []);
+        self::assertSame(['Le nom de domaine est obligatoire.'], $messages['domainName'] ?? []);
+    }
+
     /**
      * @return list<string>
      */
