@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.3
+
+- In a French back office, saving a robots.txt form with a missing value now answers in French, and a missing domain name is no longer reported as a missing robots content.
+
 ## 1.9.2
 
 - In a French back office, the configuration page of the module reads French everywhere: the four "Save" buttons, the store name, description and keywords fields, the robots.txt fields and the title of the category card were shown in English.
