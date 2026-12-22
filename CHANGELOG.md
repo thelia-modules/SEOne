@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.9.2
+
+- In a French back office, the configuration page of the module reads French everywhere: the four "Save" buttons, the store name, description and keywords fields, the robots.txt fields and the title of the category card were shown in English.
+
 ## 1.9.1
 
 - When the module configuration sets no limit, the JSON-LD list of a category page holds one page of 30 products instead of every product of the category, and a hidden product is never listed. On a category of 9,000 products, the full list added 880 KB to the page and half a second to its response time.
