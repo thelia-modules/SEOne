@@ -17,6 +17,8 @@ namespace SEOne\Tests\Http;
 use PHPUnit\Framework\Attributes\Test;
 use Propel\Runtime\Propel;
 use Symfony\Component\DomCrawler\Crawler;
+use Symfony\Component\HttpKernel\Event\ResponseEvent;
+use Symfony\Component\HttpKernel\KernelEvents;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Thelia\Core\Template\Parser\ParserResolver;
 use Thelia\Test\FixtureFactory;
@@ -79,10 +81,19 @@ final class ConfigurationScreenTranslationTest extends WebIntegrationTestCase
             'robottxt_configuration[domainName]' => '',
         ]);
 
+        // The errors are kept in the session of the handled request, which the client does not carry.
+        $formErrors = [];
+        $this->getContainer()->get(EventDispatcherInterface::class)->addListener(
+            KernelEvents::RESPONSE,
+            static function (ResponseEvent $event) use (&$formErrors): void {
+                $formErrors = $event->getRequest()->getSession()->getFormErrorInformation();
+            },
+        );
+
         $this->client->submit($form);
 
         $messages = [];
-        foreach ($this->client->getRequest()->getSession()->getFormErrorInformation() as $formError) {
+        foreach ($formErrors as $formError) {
             foreach ($formError['field_errors'] as $field => $errors) {
                 $messages[$field] = array_column($errors, 'message');
             }
