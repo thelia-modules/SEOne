@@ -45,6 +45,9 @@ final class LanguageDomainTest extends IntegrationTestCase
         self::assertNotNull($this->lang);
         $this->previousUrl = $this->lang->getUrl();
         $this->lang->setUrl(self::DOMAIN);
+        // The session answers with a copy of the default language, read afresh on each call:
+        // it has to hold the language that carries the domain.
+        $this->getService('request_stack')->getMainRequest()?->getSession()->set('thelia.current.lang', $this->lang);
         ConfigQuery::write('one_domain_foreach_lang', 1);
         // The home item of a breadcrumb is named after the store.
         ConfigQuery::write('store_name', 'Shop');
