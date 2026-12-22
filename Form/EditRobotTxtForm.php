@@ -31,7 +31,7 @@ class EditRobotTxtForm extends BaseForm
             IntegerType::class,
             [
                 'constraints' => [
-                    new NotBlank(message: Translator::getInstance()->trans('Robot id is required')),
+                    new NotBlank(message: Translator::getInstance()->trans('Robot id is required', [], SEOne::DOMAIN_NAME)),
                 ],
             ]
         );
@@ -54,7 +54,7 @@ class EditRobotTxtForm extends BaseForm
             TextType::class,
             [
                 'constraints' => [
-                    new NotBlank(message: Translator::getInstance()->trans('Robot content is required')),
+                    new NotBlank(message: Translator::getInstance()->trans('Domain name is required', [], SEOne::DOMAIN_NAME)),
                 ],
                 'label' => Translator::getInstance()->trans(
                     'Domain Name',
