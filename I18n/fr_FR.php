@@ -69,4 +69,6 @@ return [
     'site_verification.code' => 'Code de vérification %engine%',
     'site_verification.get_code' => 'Obtenir le code %engine%',
     'site_verification.invalid' => "Ce code de vérification contient des caractères qu'aucun moteur n'utilise.",
+    'Robot id is required' => 'L\'identifiant du fichier robots.txt est obligatoire.',
+    'Domain name is required' => 'Le nom de domaine est obligatoire.',
 ];
